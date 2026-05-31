@@ -1,0 +1,42 @@
+[package]
+name = "devbox"
+version = "0.1.0"
+description = "DevBox - Local Environment Management Tool"
+authors = ["DevBox Team"]
+edition = "2021"
+rust-version = "1.75"
+
+[lib]
+name = "devbox_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.0", features = [] }
+
+[dependencies]
+tauri = { version = "2.0", features = ["tray-icon", "devtools", "native-tls", "custom-protocol"] }
+tauri-plugin-shell = "2.0"
+tokio = { version = "1.35", features = ["full"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+bollard = { version = "0.15", features = ["chrono", "time"] }
+sysinfo = "0.30"
+anyhow = "1.0"
+thiserror = "1.0"
+log = "0.4"
+env_logger = "0.11"
+regex = "1.10"
+which = "6.0"
+dirs = "5.0"
+futures = "0.3"
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true
